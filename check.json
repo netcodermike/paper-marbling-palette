@@ -1,0 +1,40 @@
+{
+  "command": [
+    "node",
+    "app.mjs"
+  ],
+  "expected": {
+    "colors": [
+      {
+        "hex": "#404040",
+        "parts": [
+          3,
+          1,
+          0
+        ],
+        "contrast": 10.368,
+        "meets_target": true
+      },
+      {
+        "hex": "#FF8080",
+        "parts": [
+          0,
+          1,
+          1
+        ],
+        "contrast": 2.427,
+        "meets_target": false
+      },
+      {
+        "hex": "#000000",
+        "parts": [
+          1,
+          0,
+          0
+        ],
+        "contrast": 21,
+        "meets_target": true
+      }
+    ]
+  }
+}
