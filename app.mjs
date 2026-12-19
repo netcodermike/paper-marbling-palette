@@ -39,12 +39,13 @@ function analyze({palette, paper, recipes, minimum_contrast: minimum = 3}) {
       (Math.min(mixedLuminance, paperLuminance) + .05);
     return {hex, parts, contrast: Number(contrast.toFixed(3)), meets_target: contrast >= minimum};
   });
-  return {colors};
+  const passing_colors = [...new Set(colors.filter(color => color.meets_target).map(color => color.hex))];
+  return {passing_colors, colors};
 }
 
 try {
   if (process.argv.length !== 3) throw new Error('Usage: node app.mjs input.json')
-  console.log(JSON.stringify(analyze(JSON.parse(readFileSync(process.argv[2], 'utf8')))))
+  console.log(JSON.stringify(analyze(JSON.parse(readFileSync(process.argv[2], 'utf8').replace(/^\uFEFF/, '')))))
 } catch (error) {
   console.error(error.message)
   process.exitCode = 2

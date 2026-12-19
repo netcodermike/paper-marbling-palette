@@ -19,3 +19,7 @@ Supply six-digit hex colors. Each recipe contains a nonnegative integer parts co
 ## Verify
 
 Run `python check.py` with Python 3.11 or newer after the build step when applicable. The check verifies the bundled scenario and confirms that an invalid input returns an error.
+
+## Report field `passing_colors`
+
+List distinct hex colors meeting the paper contrast target in first recipe order. JSON input supports UTF-8 with or without a byte order mark.
